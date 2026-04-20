@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 🛡️ Sentinel: Add Content Security Policy for XSS defense-in-depth -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sEt0rNl3duchgivLQYJc+SzrKxMp8EWvJok7N2znUls='; style-src 'self' 'sha256-+p6HTGceT37RALzTaqwE7HrZhBlNkaa4urgQRV/cEJw='; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types 'none';">
+    <title>Calendar App</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- 🛡️ Sentinel: Anti-Clickjacking defense for static sites -->
+    <style id="antiClickjack">body{display:none !important;}</style>
+    <script type="text/javascript">
+        if (self === top) {
+            var antiClickjack = document.getElementById("antiClickjack");
+            antiClickjack.parentNode.removeChild(antiClickjack);
+        } else {
+            top.location = self.location;
+        }
+    </script>
+</head>
+<body>
+    <div class="calendar-container">
+        <div class="calendar-header">
+            <button id="prev-btn">&lt;</button>
+            <h2 id="month-year"></h2>
+            <button id="next-btn">&gt;</button>
+        </div>
+        <div class="calendar-days">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+        </div>
+        <div class="calendar-dates" id="calendar-dates">
+            <!-- Dates will be dynamically populated here -->
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
