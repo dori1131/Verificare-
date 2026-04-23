@@ -1,0 +1,4 @@
+## 2024-05-18 - Replacing Unsafe DOM Sinks with Safe Alternatives
+**Vulnerability:** The application was using `innerHTML` to clear out the previous calendar dates. While this specific instance didn't directly take user input, using unsafe sinks like `innerHTML` generally leaves the application vulnerable to DOM-based Cross-Site Scripting (XSS) if data flow changes.
+**Learning:** For defense-in-depth, standardizing on safe DOM manipulation methods (e.g., `textContent`, `createElement`) over unsafe sinks like `innerHTML` prevents DOM-based XSS, even if input validation or other mitigations fail.
+**Prevention:** Avoid `innerHTML` whenever possible. Use safer alternatives like `textContent` or `innerText` to set or clear text content, and use `document.createElement()` to build elements dynamically.
