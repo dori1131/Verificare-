@@ -1,0 +1,4 @@
+## 2024-05-18 - XSS Mitigation with Strict CSP and Trusted Types Lockdown
+**Vulnerability:** The application was vulnerable to potential DOM-based Cross-Site Scripting (XSS) due to the lack of a Content Security Policy (CSP) and the use of unsafe DOM manipulation methods like `innerHTML` when clearing elements.
+**Learning:** By enforcing `require-trusted-types-for 'script'` and `trusted-types 'none'` in the CSP, the browser blocks all unsafe DOM assignments (like `innerHTML`), forcing developers to use safe alternatives or explicit Trusted Types policies, providing robust defense against XSS.
+**Prevention:** Always implement a strict CSP that includes Trusted Types directives (`require-trusted-types-for 'script'; trusted-types 'none'`) and establish coding standards that mandate the use of safe DOM APIs (e.g., `textContent`, `createElement`) instead of unsafe sinks.
