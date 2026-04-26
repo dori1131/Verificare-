@@ -1,0 +1,4 @@
+## 2024-05-24 - [DOM XSS and Trusted Types Lockdown]
+**Vulnerability:** The application used `datesElement.innerHTML = '';` to clear DOM elements, which is an unsafe sink and prone to DOM-based XSS attacks. In a static app with no strict CSP, this can easily lead to script execution if user data or untrusted input is introduced.
+**Learning:** For a static vanilla JS app without a build step, `innerHTML` should be avoided entirely in favor of safe DOM manipulation methods like `textContent` or `createElement`. Additionally, a Strict CSP with a Trusted Types lockdown (`trusted-types 'none';`) is highly effective at structurally preventing any future use of unsafe DOM sinks.
+**Prevention:** Enforce `require-trusted-types-for 'script'; trusted-types 'none';` in the Content Security Policy to disable policy creation and completely block unsafe sinks. Always prefer safe assignment like `textContent = ""` over `innerHTML = ""`.
