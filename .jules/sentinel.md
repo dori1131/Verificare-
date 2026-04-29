@@ -1,0 +1,4 @@
+## 2024-05-18 - Trusted Types enforcement for DOM XSS prevention
+**Vulnerability:** The application used `innerHTML` to clear dates element, which is an unsafe DOM sink that can lead to DOM-based XSS and violates Trusted Types enforcement.
+**Learning:** For purely static sites without build steps, it's safer to avoid dynamic policy creation. `trusted-types 'none'` provides maximum security by disallowing any Trusted Type policy creation and forcing all DOM manipulations to use safe sinks (like `textContent` instead of `innerHTML`).
+**Prevention:** Always use safe DOM APIs like `textContent` and `createElement` instead of `innerHTML`. Enforce `trusted-types 'none'; require-trusted-types-for 'script';` in the Content Security Policy to strictly prevent DOM XSS on applications without policies.
