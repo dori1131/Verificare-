@@ -1,0 +1,4 @@
+## 2024-05-02 - [Trusted Types Lockdown against DOM XSS]
+**Vulnerability:** Unsafe DOM manipulation (`innerHTML`) exposed the application to DOM-based Cross-Site Scripting (XSS).
+**Learning:** Even without user inputs explicitly configured, maintaining a default stance with safe sinks (like `textContent`) combined with a strict CSP enforcing `require-trusted-types-for 'script'` and `trusted-types 'none'` creates robust defense-in-depth, strictly locking down policy creation in static apps.
+**Prevention:** Standardize on safe DOM manipulation methods over unsafe sinks and deploy restrictive Trusted Types CSP directives by default to proactively prevent policy-based bypasses.
