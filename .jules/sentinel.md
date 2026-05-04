@@ -1,0 +1,4 @@
+## 2024-05-23 - Missing Strict CSP with Trusted Types
+**Vulnerability:** The static calendar application lacked a Content Security Policy (CSP), leaving it vulnerable to DOM-based XSS (if insecure DOM APIs were used) and potential data exfiltration via injected forms.
+**Learning:** For purely static sites, enforcing `require-trusted-types-for 'script'; trusted-types 'none';` provides a strong defense-in-depth lockdown against DOM XSS. Additionally, `form-action 'none'` must be explicitly set to prevent form injection since it doesn't fall back to `default-src`. Adding this CSP requires refactoring any unsafe DOM APIs (like `innerHTML = ''`) to safe alternatives (like `textContent = ''`) so the app still functions.
+**Prevention:** Always deploy a strict CSP, especially locking down Trusted Types and form actions on static apps, and use safe DOM manipulation methods (`textContent`, `createElement`) during development to remain compliant with strict CSPs.
