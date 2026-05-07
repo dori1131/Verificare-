@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YX9eHUeGHxCmdfCuBjHkHQZF4BKmVY4s3QksBkgMOVk='; style-src 'self' 'sha256-+p6HTGceT37RALzTaqwE7HrZhBlNkaa4urgQRV/cEJw='; require-trusted-types-for 'script'; trusted-types 'none'; form-action 'none'; base-uri 'none';">
+    <style id="antiClickjack">body{display:none !important;}</style>
+    <script>if(self===top){var ac=document.getElementById("antiClickjack");ac.parentNode.removeChild(ac);}else{top.location=self.location;}</script>
+    <title>Calendar App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="calendar-container">
+        <div class="calendar-header">
+            <button id="prev-btn">&lt;</button>
+            <h2 id="month-year"></h2>
+            <button id="next-btn">&gt;</button>
+        </div>
+        <div class="calendar-days">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+        </div>
+        <div class="calendar-dates" id="calendar-dates">
+            <!-- Dates will be dynamically populated here -->
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
