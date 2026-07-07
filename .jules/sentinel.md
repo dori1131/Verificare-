@@ -1,0 +1,4 @@
+## 2026-07-06 - Prevent DOM XSS via Strict CSP and Safe Sinks
+**Vulnerability:** The application lacks a Content Security Policy and uses unsafe DOM manipulation sinks (`innerHTML`) which could be exploited for Cross-Site Scripting (XSS).
+**Learning:** Even simple static applications without external dependencies need a baseline defense-in-depth posture. Assigning an empty string to `innerHTML` triggers errors under strict Trusted Types enforcement (`require-trusted-types-for 'script'`), requiring migration to safe alternatives.
+**Prevention:** Implement a strict default-deny CSP (`default-src 'self'`), disable form submissions (`form-action 'none'`), and enforce Trusted Types locked down to 'none' to prevent policy creation, alongside replacing unsafe sinks like `innerHTML` with `textContent`.
