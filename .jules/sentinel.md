@@ -1,0 +1,4 @@
+## 2026-07-07 - DOM XSS Defense and Trusted Types Lockdown
+**Vulnerability:** The application uses unsafe DOM sinks like `innerHTML` (e.g., `datesElement.innerHTML = '';`), and lacks a strict Content Security Policy (CSP), leaving it vulnerable to DOM-based Cross-Site Scripting (XSS).
+**Learning:** Assigning an empty string to `innerHTML` is not an exploitable vulnerability on its own, but it violates strict CSP Trusted Types policies (`require-trusted-types-for 'script'`). Safe alternatives like `textContent` must be used for CSP compliance.
+**Prevention:** Enforce a strict CSP with `default-src 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; base-uri 'none';` via a `<meta>` tag. Standardize on safe DOM manipulation methods (e.g., `textContent`) over unsafe sinks.
